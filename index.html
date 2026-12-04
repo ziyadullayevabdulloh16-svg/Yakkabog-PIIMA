@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yakkabog' tuman ixtisoslashtirilgan maktabi</title>
+    <link rel="icon" type="image/jpeg" href="photo_2025-07-29_14-00-03.jpg">
+    <link rel="apple-touch-icon" href="photo_2025-07-29_14-00-03.jpg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-primary-700 selection:text-white">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand -->
+                <a href="#hero" class="flex items-center space-x-3 group max-w-[60%] sm:max-w-none">
+                    <div class="w-12 h-12 rounded-xl overflow-hidden border-2 border-primary-700 shadow-sm flex-shrink-0 bg-primary-900 flex items-center justify-center">
+                        <img
+                            src="photo_2025-07-29_14-00-03.jpg"
+                            alt="Yakkabog' tuman ixtisoslashtirilgan maktabi"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            class="w-full h-full object-cover"
+                        >
+                        <div style="display:none;" class="w-full h-full items-center justify-center text-amber-400">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span data-i18n="nav_school_name" class="block text-sm sm:text-base lg:text-lg font-extrabold text-slate-900 leading-tight">
+                            Yakkabog' tuman ixtisoslashtirilgan maktabi
+                        </span>
+                        <span data-i18n="nav_school_sub" class="block text-xs font-medium text-primary-700">
+                            PIIMA tizimidagi ta'lim maskani
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#hero" data-i18n="nav_home" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition-colors">Bosh sahifa</a>
+                    <a href="#news" data-i18n="nav_news" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition-colors">Yangiliklar</a>
+                    <a href="#teachers" data-i18n="nav_teachers" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition-colors">O'qituvchilar</a>
+                    <a href="#achievements" data-i18n="nav_achievements" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition-colors">Yutuqlar</a>
+                    <a href="#contact" data-i18n="nav_contact" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition-colors">Bog'lanish</a>
+                </nav>
+
+                <!-- Controls -->
+                <div class="flex items-center space-x-2">
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                        <button type="button" onclick="setLanguage('uz')" id="btn-lang-uz" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-primary-700 text-white shadow-sm transition-all">UZ</button>
+                        <button type="button" onclick="setLanguage('en')" id="btn-lang-en" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">EN</button>
+                        <button type="button" onclick="setLanguage('ru')" id="btn-lang-ru" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">RU</button>
+                    </div>
+
+                    <button type="button" onclick="openAdminAccess()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-primary-800 text-white text-xs font-bold shadow-sm transition-all">
+                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        <span data-i18n="nav_admin" class="hidden sm:inline">Admin</span>
+                    </button>
+
+                    <button type="button" id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1 shadow-xl">
+            <a href="#hero" data-i18n="nav_home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-50">Bosh sahifa</a>
+            <a href="#news" data-i18n="nav_news" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-50">Yangiliklar</a>
+            <a href="#teachers" data-i18n="nav_teachers" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-50">O'qituvchilar</a>
+            <a href="#achievements" data-i18n="nav_achievements" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-50">Yutuqlar</a>
+            <a href="#contact" data-i18n="nav_contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-50">Bog'lanish</a>
+            <button type="button" onclick="openAdminAccess()" class="w-full text-left px-4 py-3 rounded-xl text-base font-bold text-primary-700 bg-primary-50">
+                <span data-i18n="nav_admin">Admin</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700 text-white py-14 sm:py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span data-i18n="hero_badge" class="text-xs sm:text-sm font-semibold text-blue-100">Aniq va tabiiy fanlarga ixtisoslashgan</span>
+                    </div>
+
+                    <h1 data-i18n="hero_title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+                        Yakkabog' tuman ixtisoslashtirilgan maktabi
+                    </h1>
+
+                    <p data-i18n="hero_desc" class="text-base sm:text-lg text-blue-100/90 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+                        Zamonaviy bilimlar, xalqaro olimpiada standartlari va yuqori malakali pedagoglar jamoasi bilan kelajak yetakchilarini tarbiyalaymiz.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#achievements" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-base shadow-lg transition-all text-center">
+                            <span data-i18n="hero_btn_achievements">Yutuqlarimiz</span>
+                        </a>
+                        <a href="#teachers" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-base transition-all text-center">
+                            <span data-i18n="hero_btn_teachers">O'qituvchilar</span>
+                        </a>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/15">
+                        <div>
+                            <div id="display-stat-students" class="text-2xl sm:text-3xl font-extrabold text-amber-400">0</div>
+                            <div data-i18n="stat_students" class="text-xs sm:text-sm text-blue-200 mt-1">O'quvchilar soni</div>
+                        </div>
+                        <div>
+                            <div id="display-stat-teachers" class="text-2xl sm:text-3xl font-extrabold text-amber-400">0</div>
+                            <div data-i18n="stat_teachers" class="text-xs sm:text-sm text-blue-200 mt-1">O'qituvchilar soni</div>
+                        </div>
+                        <div>
+                            <div id="display-stat-grads" class="text-2xl sm:text-3xl font-extrabold text-amber-400">0%</div>
+                            <div data-i18n="stat_grads" class="text-xs sm:text-sm text-blue-200 mt-1">OTM ga kirish</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Banner Image with Clean SVG Fallback -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 bg-primary-800 h-[320px] sm:h-[430px]">
+                        <img
+                            src="photo_2025-07-29_14-00-03.jpg"
+                            alt="Yakkabog' tuman ixtisoslashtirilgan maktabi"
+                            onerror="this.style.display='none'; document.getElementById('hero-svg-fallback').style.display='flex';"
+                            class="w-full h-full object-cover object-center"
+                        >
+                        <div id="hero-svg-fallback" style="display:none;" class="w-full h-full flex-col items-center justify-center bg-gradient-to-br from-primary-800 to-slate-900 p-8 text-center">
+                            <svg class="w-24 h-24 text-amber-400 mb-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/>
+                            </svg>
+                            <h3 data-i18n="hero_title" class="text-xl font-extrabold text-white mb-2">Yakkabog' tuman ixtisoslashtirilgan maktabi</h3>
+                            <p data-i18n="hero_card_sub" class="text-sm text-blue-200">Qashqadaryo viloyati, Yakkabog' tumani</p>
+                        </div>
+
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md text-slate-900 p-4 rounded-2xl shadow-lg flex items-center justify-between">
+                            <div>
+                                <p data-i18n="hero_card_title" class="text-sm font-bold text-slate-900">Zamonaviy o'quv binosi</p>
+                                <p data-i18n="hero_card_sub" class="text-xs text-slate-500">Qashqadaryo viloyati, Yakkabog' tumani</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-primary-100 text-primary-800">PIIMA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS SECTION -->
+    <section id="news" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span data-i18n="news_tag" class="inline-block px-3.5 py-1 rounded-full bg-primary-100 text-primary-700 text-xs font-bold uppercase tracking-wider mb-3">
+                So'nggi xabarlar
+            </span>
+            <h2 data-i18n="news_heading" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
+                Maktab yangiliklari
+            </h2>
+            <p data-i18n="news_subheading" class="text-slate-600 text-base sm:text-lg">
+                Maktabimiz hayotidagi muhim voqealar, tadbirlar va ta'lim jarayonidagi yangiliklar bilan tanishing.
+            </p>
+        </div>
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- TEACHERS SECTION -->
+    <section id="teachers" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span data-i18n="teachers_tag" class="inline-block px-3.5 py-1 rounded-full bg-primary-100 text-primary-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    Pedagogik jamoa
+                </span>
+                <h2 data-i18n="teachers_heading" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
+                    O'qituvchilarimiz
+                </h2>
+                <p data-i18n="teachers_subheading" class="text-slate-600 text-base sm:text-lg">
+                    O'quvchilarimizga chuqur bilim va ko'nikmalar berib kelayotgan tajribali ustozlarimiz.
+                </p>
+            </div>
+            <div id="teachers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section id="achievements" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <span data-i18n="ach_tag" class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">
+                    Faxrimiz
+                </span>
+                <h2 data-i18n="ach_heading" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">
+                    Yutuqlarimiz
+                </h2>
+                <p data-i18n="ach_subheading" class="text-slate-600 text-base sm:text-lg max-w-2xl">
+                    O'quvchilar va o'qituvchilarimizning fan olimpiadalari hamda tanlovlardagi natijalari.
+                </p>
+            </div>
+
+            <div class="inline-flex flex-wrap gap-2 bg-slate-200/70 p-1.5 rounded-2xl self-start">
+                <button type="button" onclick="filterAchievements('all')" id="filter-all" data-i18n="filter_all" class="px-4 py-2 rounded-xl text-sm font-bold bg-primary-700 text-white shadow-sm transition-all">
+                    Barchasi
+                </button>
+                <button type="button" onclick="filterAchievements('student')" id="filter-student" data-i18n="filter_students" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 transition-all">
+                    O'quvchilar
+                </button>
+                <button type="button" onclick="filterAchievements('teacher')" id="filter-teacher" data-i18n="filter_teachers" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 transition-all">
+                    O'qituvchilar
+                </button>
+            </div>
+        </div>
+        <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-slate-900 text-slate-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                <div class="lg:col-span-5">
+                    <h3 data-i18n="nav_school_name" class="text-lg font-bold text-white mb-2">
+                        Yakkabog' tuman ixtisoslashtirilgan maktabi
+                    </h3>
+                    <p data-i18n="footer_desc" class="text-sm text-slate-400 leading-relaxed mb-5">
+                        O'zbekiston Respublikasi Ixtisoslashtirilgan ta'lim muassasalari agentligi tizimidagi ta'lim muassasasi.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#contact" aria-label="Telegram" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-primary-600 text-white text-xs font-bold transition-colors">Telegram</a>
+                        <a href="#contact" aria-label="Instagram" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-pink-600 text-white text-xs font-bold transition-colors">Instagram</a>
+                        <a href="#contact" aria-label="YouTube" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-red-600 text-white text-xs font-bold transition-colors">YouTube</a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <h4 data-i18n="footer_links_title" class="text-white font-bold text-base mb-4">Bo'limlar</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#hero" data-i18n="nav_home" class="hover:text-white">Bosh sahifa</a></li>
+                        <li><a href="#news" data-i18n="nav_news" class="hover:text-white">Yangiliklar</a></li>
+                        <li><a href="#teachers" data-i18n="nav_teachers" class="hover:text-white">O'qituvchilar</a></li>
+                        <li><a href="#achievements" data-i18n="nav_achievements" class="hover:text-white">Yutuqlar</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-4">
+                    <h4 data-i18n="footer_contact_title" class="text-white font-bold text-base mb-4">Bog'lanish</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li id="display-contact-address" data-i18n="footer_address">Qashqadaryo viloyati, Yakkabog' tumani</li>
+                        <li id="display-contact-phone">+998 (--) --- -- --</li>
+                        <li id="display-contact-email">info@yakkabog-im.uz</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <p data-i18n="footer_copyright">© 2026 Yakkabog' tuman ixtisoslashtirilgan maktabi.</p>
+                <button type="button" onclick="openAdminAccess()" class="text-slate-400 hover:text-amber-400 underline">Admin</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- NEWS FULL VIEW MODAL -->
+    <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="relative h-56 sm:h-72 bg-primary-900">
+                <img id="modal-img" src="" alt="" onerror="this.src='https://placehold.co/800x450/1e40af/ffffff?text=Yakkabog+School'" class="w-full h-full object-cover">
+                <button type="button" onclick="closeNewsModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/80 text-white flex items-center justify-center font-bold">✕</button>
+                <span id="modal-date" class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-primary-700 text-white text-xs font-semibold"></span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4"></h3>
+                <p id="modal-body" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 whitespace-pre-line"></p>
+                <div class="flex justify-end">
+                    <button type="button" onclick="closeNewsModal()" data-i18n="modal_close" class="px-6 py-2.5 rounded-xl bg-primary-700 hover:bg-primary-800 text-white font-semibold text-sm">
+                        Yopish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Admin Panel</h3>
+                    <p class="text-xs text-slate-500">Tizimga kirish</p>
+                </div>
+                <button type="button" onclick="closeLoginModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold">✕</button>
+            </div>
+
+            <div id="login-error-box" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+                Login yoki parol noto'g'ri!
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Login</label>
+                    <input type="text" id="login-username" required autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-primary-600 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Parol</label>
+                    <input type="password" id="login-password" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-primary-600 outline-none text-sm">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-primary-800 hover:bg-primary-900 text-white font-bold text-sm shadow-lg transition-all">
+                    Kirish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD MODAL -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-2 sm:p-6">
+        <div class="bg-slate-50 rounded-3xl max-w-5xl mx-auto my-4 shadow-2xl border border-slate-200 overflow-hidden">
+            <!-- Header -->
+            <div class="bg-slate-900 text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold">Admin Boshqaruv Paneli</h2>
+                    <p class="text-xs text-slate-400">Yangiliklar, o'qituvchilar va yutuqlarni boshqarish</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600 text-red-200 hover:text-white border border-red-500/30 text-xs font-bold">
+                        Chiqish
+                    </button>
+                    <button type="button" onclick="closeAdminDashboard()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
+                        Saytga qaytish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Toast -->
+            <div id="admin-toast" class="hidden mx-6 mt-4 p-3.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold">
+                <span id="admin-toast-msg">Saqlandi!</span>
+            </div>
+
+            <!-- Tabs -->
+            <div class="bg-white border-b border-slate-200 px-4 sm:px-6 pt-3 flex overflow-x-auto gap-2">
+                <button type="button" onclick="switchAdminTab('news')" id="tab-btn-news" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-primary-700 text-primary-700 bg-primary-50 whitespace-nowrap">
+                    Yangiliklar
+                </button>
+                <button type="button" onclick="switchAdminTab('teachers')" id="tab-btn-teachers" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-600 whitespace-nowrap">
+                    O'qituvchilar
+                </button>
+                <button type="button" onclick="switchAdminTab('achievements')" id="tab-btn-achievements" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-600 whitespace-nowrap">
+                    Yutuqlar
+                </button>
+                <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-600 whitespace-nowrap">
+                    Statistika & Sozlamalar
+                </button>
+            </div>
+
+            <!-- TAB 1: NEWS -->
+            <div id="admin-tab-news" class="admin-tab-panel p-6 space-y-8">
+                <form onsubmit="saveNewsItem(event)" class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 id="news-form-heading" class="text-base font-extrabold text-slate-900">Yangilik qo'shish</h3>
+                        <button type="button" id="news-cancel-edit" onclick="resetNewsForm()" class="hidden text-xs font-bold text-slate-500">Bekor qilish</button>
+                    </div>
+                    <input type="hidden" id="news-edit-id" value="">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Sana *</label>
+                            <input type="text" id="news-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Rasm fayli</label>
+                            <input type="file" id="news-image-file" accept="image/*" class="w-full text-xs text-slate-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Yoki rasm havolasi (URL)</label>
+                            <input type="text" id="news-image-url" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Sarlavha (UZ) *</label>
+                            <input type="text" id="news-title-uz" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Title (EN)</label>
+                            <input type="text" id="news-title-en" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Заголовок (RU)</label>
+                            <input type="text" id="news-title-ru" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Matn (UZ) *</label>
+                            <textarea id="news-desc-uz" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Content (EN)</label>
+                            <textarea id="news-desc-en" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Текст (RU)</label>
+                            <textarea id="news-desc-ru" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-primary-700 hover:bg-primary-800 text-white font-bold text-sm">Saqlash</button>
+                </form>
+                <div id="admin-news-list" class="space-y-3"></div>
+            </div>
+
+            <!-- TAB 2: TEACHERS -->
+            <div id="admin-tab-teachers" class="admin-tab-panel hidden p-6 space-y-8">
+                <form onsubmit="saveTeacherItem(event)" class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 id="teacher-form-heading" class="text-base font-extrabold text-slate-900">O'qituvchi qo'shish</h3>
+                        <button type="button" id="teacher-cancel-edit" onclick="resetTeacherForm()" class="hidden text-xs font-bold text-slate-500">Bekor qilish</button>
+                    </div>
+                    <input type="hidden" id="teacher-edit-id" value="">
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">F.I.Sh (UZ) *</label>
+                            <input type="text" id="teacher-name-uz" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Full Name (EN)</label>
+                            <input type="text" id="teacher-name-en" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ф.И.О (RU)</label>
+                            <input type="text" id="teacher-name-ru" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Fani (UZ) *</label>
+                            <input type="text" id="teacher-sub-uz" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Subject (EN)</label>
+                            <input type="text" id="teacher-sub-en" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Предмет (RU)</label>
+                            <input type="text" id="teacher-sub-ru" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Toifa / Ma'lumot (UZ) *</label>
+                            <input type="text" id="teacher-bio-uz" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Category / Bio (EN)</label>
+                            <input type="text" id="teacher-bio-en" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Категория / Инфо (RU)</label>
+                            <input type="text" id="teacher-bio-ru" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Rasm yuklash</label>
+                        <input type="file" id="teacher-photo-file" accept="image/*" class="w-full text-xs text-slate-600">
+                    </div>
+
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-primary-700 hover:bg-primary-800 text-white font-bold text-sm">Saqlash</button>
+                </form>
+                <div id="admin-teachers-list" class="space-y-3"></div>
+            </div>
+
+            <!-- TAB 3: ACHIEVEMENTS -->
+            <div id="admin-tab-achievements" class="admin-tab-panel hidden p-6 space-y-8">
+                <form onsubmit="saveAchievementItem(event)" class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 id="ach-form-heading" class="text-base font-extrabold text-slate-900">Yutuq qo'shish</h3>
+                        <button type="button" id="ach-cancel-edit" onclick="resetAchievementForm()" class="hidden text-xs font-bold text-slate-500">Bekor qilish</button>
+                    </div>
+                    <input type="hidden" id="ach-edit-id" value="">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Turi *</label>
+                            <select id="ach-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                <option value="student">O'quvchi yutug'i</option>
+                                <option value="teacher">O'qituvchi yutug'i</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Sertifikat / Rasm</label>
+                            <input type="file" id="ach-photo-file" accept="image/*" class="w-full text-xs text-slate-600">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">G'olib F.I.Sh (UZ) *</label>
+                            <input type="text" id="ach-person-uz" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Recipient Name (EN)</label>
+                            <input type="text" id="ach-person-en" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Победитель (RU)</label>
+                            <input type="text" id="ach-person-ru" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Yutuq nomi (UZ) *</label>
+                            <input type="text" id="ach-title-uz" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Achievement Title (EN)</label>
+                            <input type="text" id="ach-title-en" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Название (RU)</label>
+                            <input type="text" id="ach-title-ru" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Yil va tavsif (UZ) *</label>
+                            <input type="text" id="ach-detail-uz" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Year & Details (EN)</label>
+                            <input type="text" id="ach-detail-en" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Год и описание (RU)</label>
+                            <input type="text" id="ach-detail-ru" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-primary-700 hover:bg-primary-800 text-white font-bold text-sm">Saqlash</button>
+                </form>
+                <div id="admin-achievements-list" class="space-y-3"></div>
+            </div>
+
+            <!-- TAB 4: SETTINGS -->
+            <div id="admin-tab-settings" class="admin-tab-panel hidden p-6 space-y-6">
+                <form onsubmit="saveSchoolSettings(event)" class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
+                    <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">Statistika va Aloqa</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">O'quvchilar soni</label>
+                            <input type="text" id="set-stat-students" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">O'qituvchilar soni</label>
+                            <input type="text" id="set-stat-teachers" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">OTM ga kirish %</label>
+                            <input type="text" id="set-stat-grads" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Telefon</label>
+                            <input type="text" id="set-phone" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+                            <input type="text" id="set-email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Manzil</label>
+                            <input type="text" id="set-address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-primary-700 text-white font-bold text-sm">Saqlash</button>
+                </form>
+
+                <form onsubmit="changeAdminCredentials(event)" class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
+                    <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">Login va Parolni o'zgartirish</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Yangi Login</label>
+                            <input type="text" id="new-admin-user" required autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Yangi Parol</label>
+                            <input type="password" id="new-admin-pass" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Yangilash</button>
+                </form>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h4 class="text-sm font-extrabold text-slate-900">Zaxira nusxa (JSON) & Tozalash</h4>
+                        <p class="text-xs text-slate-500">Ma'lumotlarni eksport/import qilish yoki tozalash</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="exportBackupJSON()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Export JSON</button>
+                        <label class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+                            Import JSON
+                            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                        </label>
+                        <button type="button" onclick="clearAllSchoolData()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">Barchasini tozalash</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var currentLang = 'uz';
+        var currentAchievementFilter = 'all';
+
+        var KEYS = {
+            NEWS: 'ytim_news_v6',
+            TEACHERS: 'ytim_teachers_v6',
+            ACHIEVEMENTS: 'ytim_achievements_v6',
+            SETTINGS: 'ytim_settings_v6',
+            AUTH: 'ytim_admin_auth_v6',
+            SESSION: 'ytim_admin_session_v6'
+        };
+
+        var _k1 = 'eWFra2Fib2cnIHNjaG9vbA==';
+        var _k2 = 'YWJkdWxsb2hfaW50ZWxsZWt0';
+
+        function normLogin(s) {
+            return String(s || '')
+                .replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4\u2032]/g, "'")
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toLowerCase();
+        }
+
+        function normPass(s) {
+            return String(s || '')
+                .replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4\u2032]/g, "'")
+                .trim();
+        }
+
+        function getStoredAuth() {
+            try {
+                var raw = localStorage.getItem(KEYS.AUTH);
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    if (parsed && parsed.u && parsed.p) {
+                        return { u: atob(parsed.u), p: atob(parsed.p) };
+                    }
+                }
+            } catch (e) {}
+            return { u: atob(_k1), p: atob(_k2) };
+        }
+
+        var translations = {
+            uz: {
+                nav_school_name: "Yakkabog' tuman ixtisoslashtirilgan maktabi",
+                nav_school_sub: "PIIMA tizimidagi ta'lim maskani",
+                nav_home: "Bosh sahifa",
+                nav_news: "Yangiliklar",
+                nav_teachers: "O'qituvchilar",
+                nav_achievements: "Yutuqlar",
+                nav_contact: "Bog'lanish",
+                nav_admin: "Admin",
+                hero_badge: "Aniq va tabiiy fanlarga ixtisoslashgan",
+                hero_title: "Yakkabog' tuman ixtisoslashtirilgan maktabi",
+                hero_desc: "Zamonaviy bilimlar, xalqaro olimpiada standartlari va yuqori malakali pedagoglar jamoasi bilan kelajak yetakchilarini tarbiyalaymiz.",
+                hero_btn_achievements: "Yutuqlarimiz",
+                hero_btn_teachers: "O'qituvchilar",
+                stat_students: "O'quvchilar soni",
+                stat_teachers: "O'qituvchilar soni",
+                stat_grads: "OTM ga kirish",
+                hero_card_title: "Zamonaviy o'quv binosi",
+                hero_card_sub: "Qashqadaryo viloyati, Yakkabog' tumani",
+                news_tag: "So'nggi xabarlar",
+                news_heading: "Maktab yangiliklari",
+                news_subheading: "Maktabimiz hayotidagi muhim voqealar, tadbirlar va ta'lim jarayonidagi yangiliklar bilan tanishing.",
+                read_more: "Batafsil",
+                teachers_tag: "Pedagogik jamoa",
+                teachers_heading: "O'qituvchilarimiz",
+                teachers_subheading: "O'quvchilarimizga chuqur bilim va ko'nikmalar berib kelayotgan tajribali ustozlarimiz.",
+                ach_tag: "Faxrimiz",
+                ach_heading: "Yutuqlarimiz",
+                ach_subheading: "O'quvchilar va o'qituvchilarimizning fan olimpiadalari hamda tanlovlardagi natijalari.",
+                filter_all: "Barchasi",
+                filter_students: "O'quvchilar",
+                filter_teachers: "O'qituvchilar",
+                badge_student: "O'quvchi",
+                badge_teacher: "O'qituvchi",
+                footer_desc: "O'zbekiston Respublikasi Ixtisoslashtirilgan ta'lim muassasalari agentligi tizimidagi ta'lim muassasasi.",
+                footer_links_title: "Bo'limlar",
+                footer_contact_title: "Bog'lanish",
+                footer_address: "Qashqadaryo viloyati, Yakkabog' tumani",
+                footer_copyright: "© 2026 Yakkabog' tuman ixtisoslashtirilgan maktabi.",
+                modal_close: "Yopish",
+                empty_news: "Hozircha yangiliklar kiritilmagan",
+                empty_teachers: "O'qituvchilar ro'yxati bo'sh",
+                empty_achievements: "Yutuqlar ro'yxati bo'sh",
+                add_via_admin: "Admin panel orqali qo'shish"
+            },
+            en: {
+                nav_school_name: "Yakkabog District Specialized School",
+                nav_school_sub: "Educational institution under PIIMA",
+                nav_home: "Home",
+                nav_news: "News",
+                nav_teachers: "Teachers",
+                nav_achievements: "Achievements",
+                nav_contact: "Contact",
+                nav_admin: "Admin",
+                hero_badge: "Specialized in Exact & Natural Sciences",
+                hero_title: "Yakkabog District Specialized School",
+                hero_desc: "Nurturing future leaders through modern knowledge, international Olympiad standards, and a team of highly qualified educators.",
+                hero_btn_achievements: "Our Achievements",
+                hero_btn_teachers: "Our Teachers",
+                stat_students: "Students",
+                stat_teachers: "Teachers",
+                stat_grads: "University Admission",
+                hero_card_title: "Modern Academic Campus",
+                hero_card_sub: "Yakkabog District, Kashkadarya Region",
+                news_tag: "Latest Updates",
+                news_heading: "School News",
+                news_subheading: "Stay informed about key events, activities, and educational updates in our school community.",
+                read_more: "Read More",
+                teachers_tag: "Faculty & Staff",
+                teachers_heading: "Our Teachers",
+                teachers_subheading: "Experienced and dedicated educators equipping our students with deep knowledge and skills.",
+                ach_tag: "Our Pride",
+                ach_heading: "Achievements",
+                ach_subheading: "Outstanding results achieved in subject Olympiads and contests by our students and teachers.",
+                filter_all: "All",
+                filter_students: "Students",
+                filter_teachers: "Teachers",
+                badge_student: "Student",
+                badge_teacher: "Teacher",
+                footer_desc: "Educational institution under the Agency for Specialized Educational Institutions of Uzbekistan.",
+                footer_links_title: "Sections",
+                footer_contact_title: "Contact",
+                footer_address: "Yakkabog District, Kashkadarya Region",
+                footer_copyright: "© 2026 Yakkabog District Specialized School.",
+                modal_close: "Close",
+                empty_news: "No news articles published yet",
+                empty_teachers: "No teachers added yet",
+                empty_achievements: "No achievements added yet",
+                add_via_admin: "Add via Admin Panel"
+            },
+            ru: {
+                nav_school_name: "Яккабагская районная специализированная школа",
+                nav_school_sub: "Учебное заведение в системе АСШ",
+                nav_home: "Главная",
+                nav_news: "Новости",
+                nav_teachers: "Учителя",
+                nav_achievements: "Достижения",
+                nav_contact: "Контакты",
+                nav_admin: "Админ",
+                hero_badge: "Специализация: точные и естественные науки",
+                hero_title: "Яккабагская районная специализированная школа",
+                hero_desc: "Воспитываем лидеров будущего благодаря современным знаниям, стандартам международных олимпиад и команде высококвалифицированных педагогов.",
+                hero_btn_achievements: "Наши достижения",
+                hero_btn_teachers: "Учителя",
+                stat_students: "Учеников",
+                stat_teachers: "Учителей",
+                stat_grads: "Поступление в ВУЗы",
+                hero_card_title: "Современный учебный корпус",
+                hero_card_sub: "Кашкадарьинская область, Яккабагский район",
+                news_tag: "Последние события",
+                news_heading: "Новости школы",
+                news_subheading: "Узнавайте о важных событиях, мероприятиях и новостях образовательного процесса нашей школы.",
+                read_more: "Подробнее",
+                teachers_tag: "Педагогический состав",
+                teachers_heading: "Наши учителя",
+                teachers_subheading: "Опытные и преданные своему делу педагоги, дающие ученикам глубокие знания и навыки.",
+                ach_tag: "Наша гордость",
+                ach_heading: "Наши достижения",
+                ach_subheading: "Высокие результаты на предметных олимпиадах и конкурсах наших учеников и учителей.",
+                filter_all: "Все",
+                filter_students: "Ученики",
+                filter_teachers: "Учителя",
+                badge_student: "Ученик",
+                badge_teacher: "Учитель",
+                footer_desc: "Образовательное учреждение системы Агентства специализированных образовательных учреждений РУз.",
+                footer_links_title: "Разделы",
+                footer_contact_title: "Контакты",
+                footer_address: "Кашкадарьинская область, Яккабагский район",
+                footer_copyright: "© 2026 Яккабагская районная специализированная школа.",
+                modal_close: "Закрыть",
+                empty_news: "Новости пока не добавлены",
+                empty_teachers: "Список учителей пуст",
+                empty_achievements: "Список достижений пуст",
+                add_via_admin: "Добавить через Админ-панель"
+            }
+        };
+
+        function getArray(key) {
+            try {
+                var raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function setJson(key, val) {
+            try {
+                localStorage.setItem(key, JSON.stringify(val));
+            } catch (e) {
+                showAdminToast("Xotira to'ldi!");
+            }
+        }
+
+        function getSettings() {
+            var def = {
+                statStudents: "0",
+                statTeachers: "0",
+                statGrads: "0%",
+                phone: "+998 (--) --- -- --",
+                email: "info@yakkabog-im.uz",
+                address: "Qashqadaryo viloyati, Yakkabog' tumani"
+            };
+            try {
+                var raw = localStorage.getItem(KEYS.SETTINGS);
+                return raw ? Object.assign({}, def, JSON.parse(raw)) : def;
+            } catch (e) {
+                return def;
+            }
+        }
+
+        function esc(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function fileToBase64(file) {
+            return new Promise(function(resolve) {
+                if (!file) { resolve(""); return; }
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var img = new Image();
+                    img.onload = function() {
+                        var canvas = document.createElement('canvas');
+                        var maxW = 800;
+                        var scale = img.width > maxW ? maxW / img.width : 1;
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.78));
+                    };
+                    img.onerror = function() { resolve(""); };
+                    img.src = e.target.result;
+                };
+                reader.onerror = function() { resolve(""); };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.setLanguage = function(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            ['uz', 'en', 'ru'].forEach(function(code) {
+                var btn = document.getElementById('btn-lang-' + code);
+                if (btn) {
+                    btn.className = code === lang
+                        ? "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-primary-700 text-white shadow-sm transition-all"
+                        : "px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all";
+                }
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            applySettings();
+            renderNews();
+            renderTeachers();
+            renderAchievements(currentAchievementFilter);
+        };
+
+        function applySettings() {
+            var s = getSettings();
+            document.getElementById('display-stat-students').textContent = s.statStudents || "0";
+            document.getElementById('display-stat-teachers').textContent = s.statTeachers || "0";
+            document.getElementById('display-stat-grads').textContent = s.statGrads || "0%";
+            document.getElementById('display-contact-phone').textContent = s.phone || "";
+            document.getElementById('display-contact-email').textContent = s.email || "";
+            if (s.address) document.getElementById('display-contact-address').textContent = s.address;
+        }
+
+        function emptyBox(title, btnText) {
+            return (
+                '<div class="col-span-full bg-white rounded-3xl border-2 border-dashed border-slate-200 p-10 text-center max-w-xl mx-auto">' +
+                    '<p class="text-base font-bold text-slate-800 mb-4">' + esc(title) + '</p>' +
+                    '<button type="button" onclick="openAdminAccess()" class="px-5 py-2.5 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-xs font-bold shadow">' +
+                        esc(btnText) +
+                    '</button>' +
+                '</div>'
+            );
+        }
+
+        function renderNews() {
+            var grid = document.getElementById('news-grid');
+            var t = translations[currentLang];
+            var list = getArray(KEYS.NEWS);
+            if (!list.length) {
+                grid.innerHTML = emptyBox(t.empty_news, t.add_via_admin);
+                return;
+            }
+            grid.innerHTML = list.map(function(item) {
+                var title = esc(item.title[currentLang] || item.title.uz);
+                var body = esc(item.desc[currentLang] || item.desc.uz);
+                var img = item.image || "https://placehold.co/600x400/1e40af/ffffff?text=Yakkabog+School";
+                return (
+                    '<article class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 flex flex-col">' +
+                        '<div class="relative h-52 bg-slate-200">' +
+                            '<img src="' + img + '" alt="' + title + '" onerror="this.src=\'https://placehold.co/600x400/1e40af/ffffff?text=Yakkabog+School\'" class="w-full h-full object-cover">' +
+                            '<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/75 text-white text-xs font-medium">' + esc(item.date) + '</span>' +
+                        '</div>' +
+                        '<div class="p-6 flex-1 flex flex-col justify-between">' +
+                            '<div>' +
+                                '<h3 class="text-lg font-bold text-slate-900 mb-2 line-clamp-2">' + title + '</h3>' +
+                                '<p class="text-sm text-slate-600 mb-4 line-clamp-3">' + body + '</p>' +
+                            '</div>' +
+                            '<button type="button" onclick="openNewsModal(' + item.id + ')" class="text-left text-sm font-bold text-primary-700 hover:text-primary-900">' + esc(t.read_more) + ' →</button>' +
+                        '</div>' +
+                    '</article>'
+                );
+            }).join('');
+        }
+
+        function renderTeachers() {
+            var grid = document.getElementById('teachers-grid');
+            var t = translations[currentLang];
+            var list = getArray(KEYS.TEACHERS);
+            if (!list.length) {
+                grid.innerHTML = emptyBox(t.empty_teachers, t.add_via_admin);
+                return;
+            }
+            grid.innerHTML = list.map(function(item) {
+                var rawName = item.name[currentLang] || item.name.uz;
+                var name = esc(rawName);
+                var sub = esc(item.subject[currentLang] || item.subject.uz);
+                var bio = esc(item.bio[currentLang] || item.bio.uz);
+                var initials = rawName.split(' ').slice(0, 2).map(function(w) { return w[0] || ''; }).join('').toUpperCase();
+                var avatar = item.photo
+                    ? '<img src="' + item.photo + '" alt="' + name + '" class="w-20 h-20 mx-auto mb-4 rounded-2xl object-cover border-2 border-primary-100">'
+                    : '<div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary-700 text-white flex items-center justify-center text-2xl font-extrabold">' + esc(initials) + '</div>';
+                return (
+                    '<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 text-center">' +
+                        avatar +
+                        '<h3 class="text-lg font-bold text-slate-900 mb-1">' + name + '</h3>' +
+                        '<p class="text-sm font-semibold text-primary-700 mb-2">' + sub + '</p>' +
+                        '<p class="text-xs text-slate-600">' + bio + '</p>' +
+                    '</div>'
+                );
+            }).join('');
+        }
+
+        window.filterAchievements = function(type) {
+            currentAchievementFilter = type;
+            ['all', 'student', 'teacher'].forEach(function(k) {
+                var btn = document.getElementById('filter-' + k);
+                if (btn) {
+                    btn.className = k === type
+                        ? "px-4 py-2 rounded-xl text-sm font-bold bg-primary-700 text-white shadow-sm transition-all"
+                        : "px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 transition-all";
+                }
+            });
+            renderAchievements(type);
+        };
+
+        function renderAchievements(type) {
+            var grid = document.getElementById('achievements-grid');
+            var t = translations[currentLang];
+            var list = getArray(KEYS.ACHIEVEMENTS);
+            var filtered = type === 'all' ? list : list.filter(function(a) { return a.type === type; });
+            if (!filtered.length) {
+                grid.innerHTML = emptyBox(t.empty_achievements, t.add_via_admin);
+                return;
+            }
+            grid.innerHTML = filtered.map(function(item) {
+                var isStu = item.type === 'student';
+                var badge = isStu ? t.badge_student : t.badge_teacher;
+                var badgeCls = isStu ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800';
+                var person = esc(item.person[currentLang] || item.person.uz);
+                var title = esc(item.title[currentLang] || item.title.uz);
+                var detail = esc(item.detail[currentLang] || item.detail.uz);
+                var imgHtml = item.image
+                    ? '<div class="mb-4 h-44 rounded-xl overflow-hidden bg-slate-100"><img src="' + item.image + '" alt="' + title + '" class="w-full h-full object-cover"></div>'
+                    : '';
+                return (
+                    '<div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">' +
+                        '<span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 ' + badgeCls + '">' + esc(badge) + '</span>' +
+                        imgHtml +
+                        '<h3 class="text-lg font-extrabold text-slate-900 mb-1">' + title + '</h3>' +
+                        '<p class="text-xs font-bold text-primary-700 mb-2">' + person + '</p>' +
+                        '<p class="text-sm text-slate-600">' + detail + '</p>' +
+                    '</div>'
+                );
+            }).join('');
+        }
+
+        window.openNewsModal = function(id) {
+            var item = getArray(KEYS.NEWS).find(function(n) { return String(n.id) === String(id); });
+            if (!item) return;
+            document.getElementById('modal-img').src = item.image || "https://placehold.co/800x450/1e40af/ffffff?text=Yakkabog+School";
+            document.getElementById('modal-date').textContent = item.date;
+            document.getElementById('modal-title').textContent = item.title[currentLang] || item.title.uz;
+            document.getElementById('modal-body').textContent = item.desc[currentLang] || item.desc.uz;
+            var modal = document.getElementById('news-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeNewsModal = function() {
+            var modal = document.getElementById('news-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // ADMIN AUTHENTICATION
+        window.openAdminAccess = function() {
+            var mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+
+            if (sessionStorage.getItem(KEYS.SESSION) === '1') {
+                openAdminDashboard();
+            } else {
+                document.getElementById('login-error-box').classList.add('hidden');
+                var m = document.getElementById('admin-login-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+                setTimeout(function() {
+                    var inp = document.getElementById('login-username');
+                    if (inp) inp.focus();
+                }, 50);
+            }
+        };
+
+        window.closeLoginModal = function() {
+            var m = document.getElementById('admin-login-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        };
+
+        window.handleAdminLogin = function(e) {
+            e.preventDefault();
+            var enteredUser = normLogin(document.getElementById('login-username').value);
+            var enteredPass = normPass(document.getElementById('login-password').value);
+            var stored = getStoredAuth();
+
+            if (enteredUser === normLogin(stored.u) && enteredPass === normPass(stored.p)) {
+                sessionStorage.setItem(KEYS.SESSION, '1');
+                document.getElementById('login-username').value = '';
+                document.getElementById('login-password').value = '';
+                closeLoginModal();
+                openAdminDashboard();
+            } else {
+                document.getElementById('login-error-box').classList.remove('hidden');
+            }
+        };
+
+        window.logoutAdmin = function() {
+            sessionStorage.removeItem(KEYS.SESSION);
+            closeAdminDashboard();
+        };
+
+        window.openAdminDashboard = function() {
+            document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+            loadSettingsForm();
+            renderAdminLists();
+        };
+
+        window.closeAdminDashboard = function() {
+            document.getElementById('admin-dashboard-modal').classList.add('hidden');
+            setLanguage(currentLang);
+        };
+
+        function showAdminToast(msg) {
+            var t = document.getElementById('admin-toast');
+            document.getElementById('admin-toast-msg').textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(function() { t.classList.add('hidden'); }, 2500);
+        }
+
+        window.switchAdminTab = function(tab) {
+            document.querySelectorAll('.admin-tab-panel').forEach(function(p) { p.classList.add('hidden'); });
+            document.getElementById('admin-tab-' + tab).classList.remove('hidden');
+            document.querySelectorAll('.admin-tab-btn').forEach(function(b) {
+                b.className = "admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-600 whitespace-nowrap";
+            });
+            document.getElementById('tab-btn-' + tab).className = "admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-primary-700 text-primary-700 bg-primary-50 whitespace-nowrap";
+        };
+
+        // NEWS CRUD
+        window.saveNewsItem = async function(e) {
+            e.preventDefault();
+            var editId = document.getElementById('news-edit-id').value;
+            var fileImg = await fileToBase64(document.getElementById('news-image-file').files[0]);
+            var urlImg = document.getElementById('news-image-url').value.trim();
+            var finalImg = fileImg || urlImg;
+
+            var tUz = document.getElementById('news-title-uz').value.trim();
+            var tEn = document.getElementById('news-title-en').value.trim() || tUz;
+            var tRu = document.getElementById('news-title-ru').value.trim() || tUz;
+
+            var dUz = document.getElementById('news-desc-uz').value.trim();
+            var dEn = document.getElementById('news-desc-en').value.trim() || dUz;
+            var dRu = document.getElementById('news-desc-ru').value.trim() || dUz;
+
+            var list = getArray(KEYS.NEWS);
+            if (editId) {
+                list = list.map(function(n) {
+                    if (String(n.id) === String(editId)) {
+                        return {
+                            id: n.id,
+                            date: document.getElementById('news-date').value.trim(),
+                            image: finalImg || n.image,
+                            title: { uz: tUz, en: tEn, ru: tRu },
+                            desc: { uz: dUz, en: dEn, ru: dRu }
+                        };
+                    }
+                    return n;
+                });
+            } else {
+                list.unshift({
+                    id: Date.now(),
+                    date: document.getElementById('news-date').value.trim(),
+                    image: finalImg,
+                    title: { uz: tUz, en: tEn, ru: tRu },
+                    desc: { uz: dUz, en: dEn, ru: dRu }
+                });
+            }
+            setJson(KEYS.NEWS, list);
+            resetNewsForm();
+            renderAdminLists();
+            renderNews();
+            showAdminToast("Yangilik saqlandi!");
+        };
+
+        window.editNewsItem = function(id) {
+            var n = getArray(KEYS.NEWS).find(function(x) { return String(x.id) === String(id); });
+            if (!n) return;
+            document.getElementById('news-edit-id').value = n.id;
+            document.getElementById('news-date').value = n.date;
+            document.getElementById('news-title-uz').value = n.title.uz || '';
+            document.getElementById('news-title-en').value = n.title.en || '';
+            document.getElementById('news-title-ru').value = n.title.ru || '';
+            document.getElementById('news-desc-uz').value = n.desc.uz || '';
+            document.getElementById('news-desc-en').value = n.desc.en || '';
+            document.getElementById('news-desc-ru').value = n.desc.ru || '';
+            document.getElementById('news-form-heading').textContent = "Yangilikni tahrirlash";
+            document.getElementById('news-cancel-edit').classList.remove('hidden');
+        };
+
+        window.resetNewsForm = function() {
+            ['news-edit-id', 'news-date', 'news-image-file', 'news-image-url', 'news-title-uz', 'news-title-en', 'news-title-ru', 'news-desc-uz', 'news-desc-en', 'news-desc-ru'].forEach(function(id) {
+                document.getElementById(id).value = '';
+            });
+            document.getElementById('news-form-heading').textContent = "Yangilik qo'shish";
+            document.getElementById('news-cancel-edit').classList.add('hidden');
+        };
+
+        window.deleteNewsItem = function(id) {
+            setJson(KEYS.NEWS, getArray(KEYS.NEWS).filter(function(n) { return n.id !== id; }));
+            renderAdminLists();
+            renderNews();
+            showAdminToast("O'chirildi!");
+        };
+
+        // TEACHERS CRUD
+        window.saveTeacherItem = async function(e) {
+            e.preventDefault();
+            var editId = document.getElementById('teacher-edit-id').value;
+            var photo = await fileToBase64(document.getElementById('teacher-photo-file').files[0]);
+
+            var nUz = document.getElementById('teacher-name-uz').value.trim();
+            var nEn = document.getElementById('teacher-name-en').value.trim() || nUz;
+            var nRu = document.getElementById('teacher-name-ru').value.trim() || nUz;
+
+            var sUz = document.getElementById('teacher-sub-uz').value.trim();
+            var sEn = document.getElementById('teacher-sub-en').value.trim() || sUz;
+            var sRu = document.getElementById('teacher-sub-ru').value.trim() || sUz;
+
+            var bUz = document.getElementById('teacher-bio-uz').value.trim();
+            var bEn = document.getElementById('teacher-bio-en').value.trim() || bUz;
+            var bRu = document.getElementById('teacher-bio-ru').value.trim() || bUz;
+
+            var list = getArray(KEYS.TEACHERS);
+            if (editId) {
+                list = list.map(function(t) {
+                    if (String(t.id) === String(editId)) {
+                        return {
+                            id: t.id,
+                            name: { uz: nUz, en: nEn, ru: nRu },
+                            subject: { uz: sUz, en: sEn, ru: sRu },
+                            bio: { uz: bUz, en: bEn, ru: bRu },
+                            photo: photo || t.photo
+                        };
+                    }
+                    return t;
+                });
+            } else {
+                list.push({
+                    id: Date.now(),
+                    name: { uz: nUz, en: nEn, ru: nRu },
+                    subject: { uz: sUz, en: sEn, ru: sRu },
+                    bio: { uz: bUz, en: bEn, ru: bRu },
+                    photo: photo
+                });
+            }
+            setJson(KEYS.TEACHERS, list);
+            resetTeacherForm();
+            renderAdminLists();
+            renderTeachers();
+            showAdminToast("O'qituvchi saqlandi!");
+        };
+
+        window.editTeacherItem = function(id) {
+            var t = getArray(KEYS.TEACHERS).find(function(x) { return String(x.id) === String(id); });
+            if (!t) return;
+            document.getElementById('teacher-edit-id').value = t.id;
+            document.getElementById('teacher-name-uz').value = t.name.uz || '';
+            document.getElementById('teacher-name-en').value = t.name.en || '';
+            document.getElementById('teacher-name-ru').value = t.name.ru || '';
+            document.getElementById('teacher-sub-uz').value = t.subject.uz || '';
+            document.getElementById('teacher-sub-en').value = t.subject.en || '';
+            document.getElementById('teacher-sub-ru').value = t.subject.ru || '';
+            document.getElementById('teacher-bio-uz').value = t.bio.uz || '';
+            document.getElementById('teacher-bio-en').value = t.bio.en || '';
+            document.getElementById('teacher-bio-ru').value = t.bio.ru || '';
+            document.getElementById('teacher-form-heading').textContent = "O'qituvchini tahrirlash";
+            document.getElementById('teacher-cancel-edit').classList.remove('hidden');
+        };
+
+        window.resetTeacherForm = function() {
+            ['teacher-edit-id', 'teacher-name-uz', 'teacher-name-en', 'teacher-name-ru', 'teacher-sub-uz', 'teacher-sub-en', 'teacher-sub-ru', 'teacher-bio-uz', 'teacher-bio-en', 'teacher-bio-ru', 'teacher-photo-file'].forEach(function(id) {
+                document.getElementById(id).value = '';
+            });
+            document.getElementById('teacher-form-heading').textContent = "O'qituvchi qo'shish";
+            document.getElementById('teacher-cancel-edit').classList.add('hidden');
+        };
+
+        window.deleteTeacherItem = function(id) {
+            setJson(KEYS.TEACHERS, getArray(KEYS.TEACHERS).filter(function(t) { return t.id !== id; }));
+            renderAdminLists();
+            renderTeachers();
+            showAdminToast("O'chirildi!");
+        };
+
+        // ACHIEVEMENTS CRUD
+        window.saveAchievementItem = async function(e) {
+            e.preventDefault();
+            var editId = document.getElementById('ach-edit-id').value;
+            var img = await fileToBase64(document.getElementById('ach-photo-file').files[0]);
+
+            var pUz = document.getElementById('ach-person-uz').value.trim();
+            var pEn = document.getElementById('ach-person-en').value.trim() || pUz;
+            var pRu = document.getElementById('ach-person-ru').value.trim() || pUz;
+
+            var tUz = document.getElementById('ach-title-uz').value.trim();
+            var tEn = document.getElementById('ach-title-en').value.trim() || tUz;
+            var tRu = document.getElementById('ach-title-ru').value.trim() || tUz;
+
+            var dUz = document.getElementById('ach-detail-uz').value.trim();
+            var dEn = document.getElementById('ach-detail-en').value.trim() || dUz;
+            var dRu = document.getElementById('ach-detail-ru').value.trim() || dUz;
+
+            var list = getArray(KEYS.ACHIEVEMENTS);
+            if (editId) {
+                list = list.map(function(a) {
+                    if (String(a.id) === String(editId)) {
+                        return {
+                            id: a.id,
+                            type: document.getElementById('ach-type').value,
+                            person: { uz: pUz, en: pEn, ru: pRu },
+                            title: { uz: tUz, en: tEn, ru: tRu },
+                            detail: { uz: dUz, en: dEn, ru: dRu },
+                            image: img || a.image
+                        };
+                    }
+                    return a;
+                });
+            } else {
+                list.unshift({
+                    id: Date.now(),
+                    type: document.getElementById('ach-type').value,
+                    person: { uz: pUz, en: pEn, ru: pRu },
+                    title: { uz: tUz, en: tEn, ru: tRu },
+                    detail: { uz: dUz, en: dEn, ru: dRu },
+                    image: img
+                });
+            }
+            setJson(KEYS.ACHIEVEMENTS, list);
+            resetAchievementForm();
+            renderAdminLists();
+            renderAchievements(currentAchievementFilter);
+            showAdminToast("Yutuq saqlandi!");
+        };
+
+        window.editAchievementItem = function(id) {
+            var a = getArray(KEYS.ACHIEVEMENTS).find(function(x) { return String(x.id) === String(id); });
+            if (!a) return;
+            document.getElementById('ach-edit-id').value = a.id;
+            document.getElementById('ach-type').value = a.type;
+            document.getElementById('ach-person-uz').value = a.person.uz || '';
+            document.getElementById('ach-person-en').value = a.person.en || '';
+            document.getElementById('ach-person-ru').value = a.person.ru || '';
+            document.getElementById('ach-title-uz').value = a.title.uz || '';
+            document.getElementById('ach-title-en').value = a.title.en || '';
+            document.getElementById('ach-title-ru').value = a.title.ru || '';
+            document.getElementById('ach-detail-uz').value = a.detail.uz || '';
+            document.getElementById('ach-detail-en').value = a.detail.en || '';
+            document.getElementById('ach-detail-ru').value = a.detail.ru || '';
+            document.getElementById('ach-form-heading').textContent = "Yutuqni tahrirlash";
+            document.getElementById('ach-cancel-edit').classList.remove('hidden');
+        };
+
+        window.resetAchievementForm = function() {
+            ['ach-edit-id', 'ach-person-uz', 'ach-person-en', 'ach-person-ru', 'ach-title-uz', 'ach-title-en', 'ach-title-ru', 'ach-detail-uz', 'ach-detail-en', 'ach-detail-ru', 'ach-photo-file'].forEach(function(id) {
+                document.getElementById(id).value = '';
+            });
+            document.getElementById('ach-form-heading').textContent = "Yutuq qo'shish";
+            document.getElementById('ach-cancel-edit').classList.add('hidden');
+        };
+
+        window.deleteAchievementItem = function(id) {
+            setJson(KEYS.ACHIEVEMENTS, getArray(KEYS.ACHIEVEMENTS).filter(function(a) { return a.id !== id; }));
+            renderAdminLists();
+            renderAchievements(currentAchievementFilter);
+            showAdminToast("O'chirildi!");
+        };
+
+        // SETTINGS & CREDENTIALS
+        function loadSettingsForm() {
+            var s = getSettings();
+            document.getElementById('set-stat-students').value = s.statStudents;
+            document.getElementById('set-stat-teachers').value = s.statTeachers;
+            document.getElementById('set-stat-grads').value = s.statGrads;
+            document.getElementById('set-phone').value = s.phone;
+            document.getElementById('set-email').value = s.email;
+            document.getElementById('set-address').value = s.address;
+        }
+
+        window.saveSchoolSettings = function(e) {
+            e.preventDefault();
+            setJson(KEYS.SETTINGS, {
+                statStudents: document.getElementById('set-stat-students').value.trim() || "0",
+                statTeachers: document.getElementById('set-stat-teachers').value.trim() || "0",
+                statGrads: document.getElementById('set-stat-grads').value.trim() || "0%",
+                phone: document.getElementById('set-phone').value.trim(),
+                email: document.getElementById('set-email').value.trim(),
+                address: document.getElementById('set-address').value.trim()
+            });
+            applySettings();
+            showAdminToast("Statistika saqlandi!");
+        };
+
+        window.changeAdminCredentials = function(e) {
+            e.preventDefault();
+            var u = normLogin(document.getElementById('new-admin-user').value);
+            var p = normPass(document.getElementById('new-admin-pass').value);
+            if (!u || !p) return;
+            setJson(KEYS.AUTH, { u: btoa(u), p: btoa(p) });
+            document.getElementById('new-admin-user').value = '';
+            document.getElementById('new-admin-pass').value = '';
+            showAdminToast("Login va parol yangilandi!");
+        };
+
+        function renderAdminLists() {
+            var news = getArray(KEYS.NEWS);
+            document.getElementById('admin-news-list').innerHTML = news.map(function(n) {
+                return '<div class="bg-white p-3.5 rounded-xl border border-slate-200 flex justify-between items-center"><span class="text-sm font-bold">' + esc(n.title.uz) + '</span><div class="space-x-2"><button type="button" onclick="editNewsItem(' + n.id + ')" class="px-2.5 py-1 rounded bg-amber-100 text-amber-800 text-xs font-bold">Tahrirlash</button><button type="button" onclick="deleteNewsItem(' + n.id + ')" class="px-2.5 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">O\'chirish</button></div></div>';
+            }).join('');
+
+            var teachers = getArray(KEYS.TEACHERS);
+            document.getElementById('admin-teachers-list').innerHTML = teachers.map(function(t) {
+                return '<div class="bg-white p-3.5 rounded-xl border border-slate-200 flex justify-between items-center"><span class="text-sm font-bold">' + esc(t.name.uz) + '</span><div class="space-x-2"><button type="button" onclick="editTeacherItem(' + t.id + ')" class="px-2.5 py-1 rounded bg-amber-100 text-amber-800 text-xs font-bold">Tahrirlash</button><button type="button" onclick="deleteTeacherItem(' + t.id + ')" class="px-2.5 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">O\'chirish</button></div></div>';
+            }).join('');
+
+            var ach = getArray(KEYS.ACHIEVEMENTS);
+            document.getElementById('admin-achievements-list').innerHTML = ach.map(function(a) {
+                return '<div class="bg-white p-3.5 rounded-xl border border-slate-200 flex justify-between items-center"><span class="text-sm font-bold">' + esc(a.title.uz) + ' (' + esc(a.person.uz) + ')</span><div class="space-x-2"><button type="button" onclick="editAchievementItem(' + a.id + ')" class="px-2.5 py-1 rounded bg-amber-100 text-amber-800 text-xs font-bold">Tahrirlash</button><button type="button" onclick="deleteAchievementItem(' + a.id + ')" class="px-2.5 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">O\'chirish</button></div></div>';
+            }).join('');
+        }
+
+        window.exportBackupJSON = function() {
+            var data = {
+                news: getArray(KEYS.NEWS),
+                teachers: getArray(KEYS.TEACHERS),
+                achievements: getArray(KEYS.ACHIEVEMENTS),
+                settings: getSettings()
+            };
+            var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = "yakkabog_maktab_backup.json";
+            a.click();
+            URL.revokeObjectURL(url);
+        };
+
+        window.importBackupJSON = function(e) {
+            var file = e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+                try {
+                    var data = JSON.parse(ev.target.result);
+                    if (Array.isArray(data.news)) setJson(KEYS.NEWS, data.news);
+                    if (Array.isArray(data.teachers)) setJson(KEYS.TEACHERS, data.teachers);
+                    if (Array.isArray(data.achievements)) setJson(KEYS.ACHIEVEMENTS, data.achievements);
+                    if (data.settings) setJson(KEYS.SETTINGS, data.settings);
+                    loadSettingsForm();
+                    renderAdminLists();
+                    setLanguage(currentLang);
+                    showAdminToast("Ma'lumotlar tiklandi!");
+                } catch (err) {
+                    showAdminToast("Noto'g'ri fayl!");
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        window.clearAllSchoolData = function() {
+            localStorage.removeItem(KEYS.NEWS);
+            localStorage.removeItem(KEYS.TEACHERS);
+            localStorage.removeItem(KEYS.ACHIEVEMENTS);
+            localStorage.removeItem(KEYS.SETTINGS);
+            loadSettingsForm();
+            renderAdminLists();
+            setLanguage(currentLang);
+            showAdminToast("Barcha ma'lumotlar tozalandi!");
+        };
+
+        window.addEventListener('DOMContentLoaded', function() {
+            var newsModal = document.getElementById('news-modal');
+            if (newsModal) {
+                newsModal.addEventListener('click', function(e) {
+                    if (e.target === this) closeNewsModal();
+                });
+            }
+
+            var mobileBtn = document.getElementById('mobile-menu-btn');
+            var mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            document.querySelectorAll('.mobile-link').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    if (mobileMenu) mobileMenu.classList.add('hidden');
+                });
+            });
+
+            setLanguage('uz');
+        });
+    </script>
+</body>
+</html>
