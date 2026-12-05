@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yakkabog' tuman ixtisoslashtirilgan maktabi | PIIMA</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --secondary: #1e6091;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--primary); color: #fff; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .logo h1 { font-size: 1.2rem; }
+    .logo span { font-size: 0.8rem; color: #cbd5e1; }
+    nav a, nav button { color: #fff; text-decoration: none; margin-left: 15px; font-size: 0.95rem; background: none; border: none; cursor: pointer; }
+    nav a:hover, nav button:hover { color: var(--accent); }
+    .lang-btn { border: 1px solid #fff !important; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem !important; }
+    
+    /* Hero */
+    .hero { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 4rem 5%; text-align: center; }
+    .hero h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+    .hero p { max-width: 700px; margin: 0 auto 2rem; color: #e2e8f0; }
+    .stats { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
+    .stat-box { background: rgba(255,255,255,0.1); padding: 1.5rem 2.5rem; border-radius: 10px; backdrop-filter: blur(5px); }
+    .stat-box h3 { font-size: 2rem; color: var(--accent); }
+
+    /* Sections */
+    section { padding: 4rem 5%; max-width: 1200px; margin: auto; }
+    .section-title { text-align: center; margin-bottom: 2.5rem; }
+    .section-title h2 { font-size: 1.8rem; color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card { background: var(--card); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; }
+    .card:hover { transform: translateY(-5px); }
+    .card img { width: 100%; height: 200px; object-fit: cover; background: #e2e8f0; }
+    .card-body { padding: 1.2rem; }
+    .card-date { font-size: 0.8rem; color: #64748b; }
+    .card-title { font-size: 1.1rem; font-weight: bold; margin: 0.5rem 0; color: var(--primary); }
+    .badge { display: inline-block; background: #e0f2fe; color: var(--secondary); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+
+    /* Filters */
+    .filters { text-align: center; margin-bottom: 1.5rem; }
+    .filter-btn { padding: 6px 15px; margin: 0 5px; border: 1px solid var(--primary); background: #fff; color: var(--primary); border-radius: 20px; cursor: pointer; }
+    .filter-btn.active { background: var(--primary); color: #fff; }
+
+    /* Footer */
+    footer { background: #0f172a; color: #cbd5e1; padding: 3rem 5% 1rem; margin-top: 3rem; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 1200px; margin: auto; }
+    .footer-bottom { text-align: center; border-top: 1px solid #1e293b; margin-top: 2rem; padding-top: 1rem; font-size: 0.85rem; }
+
+    /* Admin Modal */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; overflow-y: auto; padding: 2rem 1rem; }
+    .modal-content { background: #fff; max-width: 750px; margin: auto; border-radius: 12px; padding: 2rem; position: relative; }
+    .close-btn { position: absolute; right: 20px; top: 15px; font-size: 1.5rem; cursor: pointer; border: none; background: none; }
+    .tabs { display: flex; gap: 10px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn { padding: 8px 14px; border: none; background: #f1f5f9; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .btn-danger { background: #dc2626; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+    .admin-list-item { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <h1>Yakkabog' tuman ixtisoslashtirilgan maktabi</h1>
+      <span>PIIMA tizimidagi ta'lim maskani</span>
+    </div>
+    <nav>
+      <a href="#home" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="#news" data-i18n="nav_news">Yangiliklar</a>
+      <a href="#teachers" data-i18n="nav_teachers">O'qituvchilar</a>
+      <a href="#achievements" data-i18n="nav_achievements">Yutuqlar</a>
+      <a href="#contact" data-i18n="nav_contact">Bog'lanish</a>
+      <button class="lang-btn" onclick="setLang('uz')">UZ</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+      <button onclick="openAdmin()" style="color: var(--accent); font-weight: bold;">Admin</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero" id="home">
+    <p style="color: var(--accent); font-weight: bold; margin-bottom: 0.5rem;" data-i18n="hero_sub">Aniq va tabiiy fanlarga ixtisoslashgan</p>
+    <h2 data-i18n="hero_title">Yakkabog' tuman ixtisoslashtirilgan maktabi</h2>
+    <p data-i18n="hero_desc">Zamonaviy bilimlar, xalqaro olimpiada standartlari va yuqori malakali pedagoglar jamoasi bilan kelajak yetakchilarini tarbiyalaymiz.</p>
+    <div class="stats">
+      <div class="stat-box">
+        <h3 id="stat-students">0</h3>
+        <span data-i18n="stat_students">O'quvchilar soni</span>
+      </div>
+      <div class="stat-box">
+        <h3 id="stat-teachers">0</h3>
+        <span data-i18n="stat_teachers">O'qituvchilar soni</span>
+      </div>
+      <div class="stat-box">
+        <h3 id="stat-uni">0%</h3>
+        <span data-i18n="stat_uni">OTM ga kirish</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- News Section -->
+  <section id="news">
+    <div class="section-title">
+      <h2 data-i18n="sec_news">Maktab yangiliklari</h2>
+      <p>Maktabimiz hayotidagi muhim voqealar va tadbirlar</p>
+    </div>
+    <div class="grid" id="news-grid"></div>
+  </section>
+
+  <!-- Teachers Section -->
+  <section id="teachers">
+    <div class="section-title">
+      <h2 data-i18n="sec_teachers">O'qituvchilarimiz</h2>
+      <p>Tajribali va malakali pedagoglar jamoasi</p>
+    </div>
+    <div class="grid" id="teachers-grid"></div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section id="achievements">
+    <div class="section-title">
+      <h2 data-i18n="sec_achievements">Yutuqlarimiz</h2>
+      <p>Fan olimpiadalari va tanlovlardagi natijalar</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterAchievements('all', this)">Barchasi</button>
+      <button class="filter-btn" onclick="filterAchievements('student', this)">O'quvchilar</button>
+      <button class="filter-btn" onclick="filterAchievements('teacher', this)">O'qituvchilar</button>
+    </div>
+    <div class="grid" id="achievements-grid"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <h3>Yakkabog' tuman ixtisoslashtirilgan maktabi</h3>
+        <p style="margin-top: 10px; font-size: 0.9rem;">O'zbekiston Respublikasi Ixtisoslashtirilgan ta'lim muassasalari agentligi tizimidagi ta'lim muassasasi.</p>
+      </div>
+      <div>
+        <h4>Bog'lanish</h4>
+        <p style="margin-top: 10px;">Manzil: <span id="contact-address">Qashqadaryo viloyati, Yakkabog' tumani</span></p>
+        <p>Telefon: <span id="contact-phone">+998 (--) --- -- --</span></p>
+        <p>Email: <span id="contact-email">info@yakkabog-im.uz</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Yakkabog' tuman ixtisoslashtirilgan maktabi. Barcha huquqlar himoyalangan.
+    </div>
+  </footer>
+
+  <!-- Admin Modal -->
+  <div class="modal" id="adminModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeAdmin()">✕</button>
+      
+      <!-- Login Form -->
+      <div id="loginBox">
+        <h3 style="margin-bottom: 15px;">Admin Panelga Kirish</h3>
+        <div class="form-group">
+          <label>Login</label>
+          <input type="text" id="adminLoginInput" placeholder="admin" />
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input type="password" id="adminPassInput" placeholder="12345" />
+        </div>
+        <p id="loginError" style="color: red; display: none; margin-bottom: 10px;">Login yoki parol noto'g'ri!</p>
+        <button class="btn-primary" onclick="handleLogin()">Kirish</button>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div id="dashboardBox" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+          <h3>Admin Boshqaruv Paneli (Realtime Cloud)</h3>
+          <button class="btn-danger" onclick="logoutAdmin()">Chiqish</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('tab-news', this)">Yangiliklar</button>
+          <button class="tab-btn" onclick="switchTab('tab-teachers', this)">O'qituvchilar</button>
+          <button class="tab-btn" onclick="switchTab('tab-achievements', this)">Yutuqlar</button>
+          <button class="tab-btn" onclick="switchTab('tab-settings', this)">Statistika & Aloqa</button>
+        </div>
+
+        <!-- Tab 1: Yangiliklar -->
+        <div id="tab-news" class="tab-panel">
+          <h4>Yangi xabar qo'shish</h4>
+          <div class="form-group"><label>Sana *</label><input type="date" id="newsDate" /></div>
+          <div class="form-group"><label>Rasm havolasi (URL)</label><input type="text" id="newsImg" placeholder="https://..." /></div>
+          <div class="form-group"><label>Sarlavha (UZ) *</label><input type="text" id="newsTitleUz" /></div>
+          <div class="form-group"><label>Title (EN)</label><input type="text" id="newsTitleEn" /></div>
+          <div class="form-group"><label>Заголовок (RU)</label><input type="text" id="newsTitleRu" /></div>
+          <div class="form-group"><label>Matn (UZ) *</label><textarea id="newsContentUz" rows="3"></textarea></div>
+          <div class="form-group"><label>Content (EN)</label><textarea id="newsContentEn" rows="2"></textarea></div>
+          <div class="form-group"><label>Текст (RU)</label><textarea id="newsContentRu" rows="2"></textarea></div>
+          <button class="btn-primary" onclick="addNews()">Saqlash</button>
+          <hr style="margin: 20px 0;" />
+          <h4>Mavjud yangiliklar</h4>
+          <div id="admin-news-list"></div>
+        </div>
+
+        <!-- Tab 2: O'qituvchilar -->
+        <div id="tab-teachers" class="tab-panel" style="display: none;">
+          <h4>O'qituvchi qo'shish</h4>
+          <div class="form-group"><label>F.I.Sh (UZ) *</label><input type="text" id="teacherNameUz" /></div>
+          <div class="form-group"><label>Full Name (EN)</label><input type="text" id="teacherNameEn" /></div>
+          <div class="form-group"><label>Ф.И.О (RU)</label><input type="text" id="teacherNameRu" /></div>
+          <div class="form-group"><label>Fani (UZ) *</label><input type="text" id="teacherSubUz" /></div>
+          <div class="form-group"><label>Subject (EN)</label><input type="text" id="teacherSubEn" /></div>
+          <div class="form-group"><label>Предмет (RU)</label><input type="text" id="teacherSubRu" /></div>
+          <div class="form-group"><label>Toifa / Ma'lumot (UZ) *</label><input type="text" id="teacherBioUz" /></div>
+          <div class="form-group"><label>Rasm havolasi (URL)</label><input type="text" id="teacherImg" placeholder="https://..." /></div>
+          <button class="btn-primary" onclick="addTeacher()">Saqlash</button>
+          <hr style="margin: 20px 0;" />
+          <h4>Mavjud o'qituvchilar</h4>
+          <div id="admin-teachers-list"></div>
+        </div>
+
+        <!-- Tab 3: Yutuqlar -->
+        <div id="tab-achievements" class="tab-panel" style="display: none;">
+          <h4>Yutuq qo'shish</h4>
+          <div class="form-group">
+            <label>Turi *</label>
+            <select id="achType">
+              <option value="student">O'quvchi yutug'i</option>
+              <option value="teacher">O'qituvchi yutug'i</option>
+            </select>
+          </div>
+          <div class="form-group"><label>G'olib F.I.Sh (UZ) *</label><input type="text" id="achNameUz" /></div>
+          <div class="form-group"><label>Yutuq nomi (UZ) *</label><input type="text" id="achTitleUz" /></div>
+          <div class="form-group"><label>Yil va tavsif (UZ) *</label><input type="text" id="achDescUz" /></div>
+          <div class="form-group"><label>Sertifikat / Rasm URL</label><input type="text" id="achImg" placeholder="https://..." /></div>
+          <button class="btn-primary" onclick="addAchievement()">Saqlash</button>
+          <hr style="margin: 20px 0;" />
+          <h4>Mavjud yutuqlar</h4>
+          <div id="admin-achievements-list"></div>
+        </div>
+
+        <!-- Tab 4: Statistika va Aloqa -->
+        <div id="tab-settings" class="tab-panel" style="display: none;">
+          <h4>Statistika va Aloqa ma'lumotlari</h4>
+          <div class="form-group"><label>O'quvchilar soni</label><input type="number" id="setStudents" /></div>
+          <div class="form-group"><label>O'qituvchilar soni</label><input type="number" id="setTeachers" /></div>
+          <div class="form-group"><label>OTM ga kirish %</label><input type="number" id="setUni" /></div>
+          <div class="form-group"><label>Telefon</label><input type="text" id="setPhone" /></div>
+          <div class="form-group"><label>Email</label><input type="text" id="setEmail" /></div>
+          <div class="form-group"><label>Manzil</label><input type="text" id="setAddress" /></div>
+          <button class="btn-primary" onclick="saveSettings()">Sozlamalarni Saqlash</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // 1. FIREBASE SOZLAMALARI
+    // DIQQAT: Firebase Console -> Project Settings bo'limidan o'zingizning apiKey va appId ni qo'ying!
+    const firebaseConfig = {
+      apiKey: "SIZNING_API_KEY_SHU_YERGA",
+      authDomain: "yakkabog-piima.firebaseapp.com",
+      databaseURL: "https://yakkabog-piima-default-rtdb.firebaseio.com",
+      projectId: "yakkabog-piima",
+      storageBucket: "yakkabog-piima.appspot.com",
+      messagingSenderId: "SIZNING_SENDER_ID",
+      appId: "SIZNING_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Global holat
+    let currentLang = 'uz';
+    let currentAchFilter = 'all';
+    let appData = {
+      stats: { students: 0, teachers: 0, uni: 0 },
+      contact: { phone: "+998 (--) --- -- --", email: "info@yakkabog-im.uz", address: "Qashqadaryo viloyati, Yakkabog' tumani" },
+      news: {},
+      teachers: {},
+      achievements: {}
+    };
+
+    // Admin login/parol (standart)
+    const ADMIN_CREDENTIALS = { user: "admin", pass: "yakkabog2026" };
+
+    // 2. REALTIME DATABASE BILAN SINXRONIZATSIYA
+    db.ref('schoolData').on('value', (snapshot) => {
+      const val = snapshot.val();
+      if (val) {
+        appData = {
+          stats: val.stats || { students: 0, teachers: 0, uni: 0 },
+          contact: val.contact || { phone: "+998 (--) --- -- --", email: "info@yakkabog-im.uz", address: "Qashqadaryo viloyati, Yakkabog' tumani" },
+          news: val.news || {},
+          teachers: val.teachers || {},
+          achievements: val.achievements || {}
+        };
+      }
+      renderAll();
+    });
+
+    // 3. EKRANGA CHIQARISH FUNKSIYALARI
+    function renderAll() {
+      // Statistika
+      document.getElementById('stat-students').innerText = appData.stats.students || 0;
+      document.getElementById('stat-teachers').innerText = appData.stats.teachers || 0;
+      document.getElementById('stat-uni').innerText = (appData.stats.uni || 0) + "%";
+
+      // Aloqa
+      document.getElementById('contact-phone').innerText = appData.contact.phone;
+      document.getElementById('contact-email').innerText = appData.contact.email;
+      document.getElementById('contact-address').innerText = appData.contact.address;
+
+      // Admin inputlarni to'ldirish
+      document.getElementById('setStudents').value = appData.stats.students || 0;
+      document.getElementById('setTeachers').value = appData.stats.teachers || 0;
+      document.getElementById('setUni').value = appData.stats.uni || 0;
+      document.getElementById('setPhone').value = appData.contact.phone || "";
+      document.getElementById('setEmail').value = appData.contact.email || "";
+      document.getElementById('setAddress').value = appData.contact.address || "";
+
+      renderNews();
+      renderTeachers();
+      renderAchievements();
+    }
+
+    function renderNews() {
+      const grid = document.getElementById('news-grid');
+      const adminList = document.getElementById('admin-news-list');
+      grid.innerHTML = '';
+      adminList.innerHTML = '';
+
+      Object.entries(appData.news).reverse().forEach(([id, item]) => {
+        const title = item[`title_${currentLang}`] || item.title_uz;
+        const content = item[`content_${currentLang}`] || item.content_uz;
+        const img = item.img || 'https://via.placeholder.com/400x200?text=PIIMA+Yangilik';
+
+        grid.innerHTML += `
+          <div class="card">
+            <img src="${img}" alt="${title}">
+            <div class="card-body">
+              <div class="card-date">${item.date || ''}</div>
+              <div class="card-title">${title}</div>
+              <p>${content}</p>
+            </div>
+          </div>`;
+
+        adminList.innerHTML += `
+          <div class="admin-list-item">
+            <span>${item.title_uz} (${item.date})</span>
+            <button class="btn-danger" onclick="deleteItem('news', '${id}')">O'chirish</button>
+          </div>`;
+      });
+    }
+
+    function renderTeachers() {
+      const grid = document.getElementById('teachers-grid');
+      const adminList = document.getElementById('admin-teachers-list');
+      grid.innerHTML = '';
+      adminList.innerHTML = '';
+
+      Object.entries(appData.teachers).forEach(([id, item]) => {
+        const name = item[`name_${currentLang}`] || item.name_uz;
+        const sub = item[`sub_${currentLang}`] || item.sub_uz;
+        const img = item.img || 'https://via.placeholder.com/400x250?text=O%27qituvchi';
+
+        grid.innerHTML += `
+          <div class="card">
+            <img src="${img}" alt="${name}">
+            <div class="card-body">
+              <span class="badge">${sub}</span>
+              <div class="card-title">${name}</div>
+              <p style="font-size:0.9rem; color:#475569;">${item.bio_uz || ''}</p>
+            </div>
+          </div>`;
+
+        adminList.innerHTML += `
+          <div class="admin-list-item">
+            <span>${item.name_uz} - ${item.sub_uz}</span>
+            <button class="btn-danger" onclick="deleteItem('teachers', '${id}')">O'chirish</button>
+          </div>`;
+      });
+    }
+
+    function renderAchievements() {
+      const grid = document.getElementById('achievements-grid');
+      const adminList = document.getElementById('admin-achievements-list');
+      grid.innerHTML = '';
+      adminList.innerHTML = '';
+
+      Object.entries(appData.achievements).reverse().forEach(([id, item]) => {
+        if (currentAchFilter === 'all' || item.type === currentAchFilter) {
+          const img = item.img || 'https://via.placeholder.com/400x200?text=Yutuq';
+          const badgeText = item.type === 'student' ? "O'quvchi" : "O'qituvchi";
+          grid.innerHTML += `
+            <div class="card">
+              <img src="${img}" alt="${item.title_uz}">
+              <div class="card-body">
+                <span class="badge">${badgeText}</span>
+                <div class="card-title">${item.title_uz}</div>
+                <p><strong>${item.name_uz}</strong></p>
+                <p style="font-size:0.85rem; color:#64748b;">${item.desc_uz}</p>
+              </div>
+            </div>`;
+        }
+
+        adminList.innerHTML += `
+          <div class="admin-list-item">
+            <span>${item.name_uz} - ${item.title_uz}</span>
+            <button class="btn-danger" onclick="deleteItem('achievements', '${id}')">O'chirish</button>
+          </div>`;
+      });
+    }
+
+    // 4. FIREBASE GA MA'LUMOT QO'SHISH VA O'CHIRISH
+    function addNews() {
+      const date = document.getElementById('newsDate').value;
+      const title_uz = document.getElementById('newsTitleUz').value;
+      const content_uz = document.getElementById('newsContentUz').value;
+      if (!date || !title_uz || !content_uz) return alert("Majburiy maydonlarni (*) to'ldiring!");
+
+      db.ref('schoolData/news').push({
+        date,
+        img: document.getElementById('newsImg').value,
+        title_uz,
+        title_en: document.getElementById('newsTitleEn').value || title_uz,
+        title_ru: document.getElementById('newsTitleRu').value || title_uz,
+        content_uz,
+        content_en: document.getElementById('newsContentEn').value || content_uz,
+        content_ru: document.getElementById('newsContentRu').value || content_uz
+      }).then(() => alert("Yangilik bulutga saqlandi!"));
+    }
+
+    function addTeacher() {
+      const name_uz = document.getElementById('teacherNameUz').value;
+      const sub_uz = document.getElementById('teacherSubUz').value;
+      if (!name_uz || !sub_uz) return alert("F.I.Sh va Fan nomini kiriting!");
+
+      db.ref('schoolData/teachers').push({
+        name_uz,
+        name_en: document.getElementById('teacherNameEn').value || name_uz,
+        name_ru: document.getElementById('teacherNameRu').value || name_uz,
+        sub_uz,
+        sub_en: document.getElementById('teacherSubEn').value || sub_uz,
+        sub_ru: document.getElementById('teacherSubRu').value || sub_uz,
+        bio_uz: document.getElementById('teacherBioUz').value,
+        img: document.getElementById('teacherImg').value
+      }).then(() => alert("O'qituvchi ma'lumoti saqlandi!"));
+    }
+
+    function addAchievement() {
+      const name_uz = document.getElementById('achNameUz').value;
+      const title_uz = document.getElementById('achTitleUz').value;
+      if (!name_uz || !title_uz) return alert("G'olib va yutuq nomini kiriting!");
+
+      db.ref('schoolData/achievements').push({
+        type: document.getElementById('achType').value,
+        name_uz,
+        title_uz,
+        desc_uz: document.getElementById('achDescUz').value,
+        img: document.getElementById('achImg').value
+      }).then(() => alert("Yutuq saqlandi!"));
+    }
+
+    function saveSettings() {
+      db.ref('schoolData/stats').set({
+        students: Number(document.getElementById('setStudents').value),
+        teachers: Number(document.getElementById('setTeachers').value),
+        uni: Number(document.getElementById('setUni').value)
+      });
+      db.ref('schoolData/contact').set({
+        phone: document.getElementById('setPhone').value,
+        email: document.getElementById('setEmail').value,
+        address: document.getElementById('setAddress').value
+      }).then(() => alert("Statistika va aloqa ma'lumotlari yangilandi!"));
+    }
+
+    function deleteItem(folder, id) {
+      if (confirm("Rostdan ham o'chirmoqchimisiz?")) {
+        db.ref(`schoolData/${folder}/${id}`).remove();
+      }
+    }
+
+    // 5. UI BOSHQARUVI (ADMIN, TILLAR, FILTR)
+    function openAdmin() { document.getElementById('adminModal').style.display = 'block'; }
+    function closeAdmin() { document.getElementById('adminModal').style.display = 'none'; }
+
+    function handleLogin() {
+      const u = document.getElementById('adminLoginInput').value;
+      const p = document.getElementById('adminPassInput').value;
+      if (u === ADMIN_CREDENTIALS.user && p === ADMIN_CREDENTIALS.pass) {
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('dashboardBox').style.display = 'block';
+        document.getElementById('loginError').style.display = 'none';
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    }
+
+    function logoutAdmin() {
+      document.getElementById('loginBox').style.display = 'block';
+      document.getElementById('dashboardBox').style.display = 'none';
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).style.display = 'block';
+      btn.classList.add('active');
+    }
+
+    function filterAchievements(type, btn) {
+      currentAchFilter = type;
+      document.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      renderAchievements();
+    }
+
+    const translations = {
+      uz: { nav_home: "Bosh sahifa", nav_news: "Yangiliklar", nav_teachers: "O'qituvchilar", nav_achievements: "Yutuqlar", nav_contact: "Bog'lanish", hero_sub: "Aniq va tabiiy fanlarga ixtisoslashgan", hero_title: "Yakkabog' tuman ixtisoslashtirilgan maktabi", hero_desc: "Zamonaviy bilimlar, xalqaro olimpiada standartlari va yuqori malakali pedagoglar jamoasi bilan kelajak yetakchilarini tarbiyalaymiz.", stat_students: "O'quvchilar soni", stat_teachers: "O'qituvchilar soni", stat_uni: "OTM ga kirish", sec_news: "Maktab yangiliklari", sec_teachers: "O'qituvchilarimiz", sec_achievements: "Yutuqlarimiz" },
+      en: { nav_home: "Home", nav_news: "News", nav_teachers: "Teachers", nav_achievements: "Achievements", nav_contact: "Contact", hero_sub: "Specialized in Exact and Natural Sciences", hero_title: "Yakkabog District Specialized School", hero_desc: "Nurturing future leaders with modern knowledge, international olympiad standards, and highly qualified teachers.", stat_students: "Students", stat_teachers: "Teachers", stat_uni: "University Admission", sec_news: "School News", sec_teachers: "Our Teachers", sec_achievements: "Our Achievements" },
+      ru: { nav_home: "Главная", nav_news: "Новости", nav_teachers: "Учителя", nav_achievements: "Достижения", nav_contact: "Контакты", hero_sub: "Специализированная на точных и естественных науках", hero_title: "Яккабагская районная специализированная школа", hero_desc: "Воспитываем будущих лидеров с помощью современных знаний, стандартов международных олимпиад и опытных педагогов.", stat_students: "Количество учеников", stat_teachers: "Количество учителей", stat_uni: "Поступление в ВУЗы", sec_news: "Новости школы", sec_teachers: "Наши учителя", sec_achievements: "Наши достижения" }
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.innerText = translations[lang][key];
+      });
+      renderAll();
+    }
+  </script>
+</body>
+</html>
